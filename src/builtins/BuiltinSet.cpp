@@ -196,7 +196,9 @@ static SetRecord getSetRecord(ExecutionState& state, const Value& objInput)
         ErrorObject::throwBuiltinError(state, ErrorCode::TypeError, "obj.keys is not callable");
     }
     // 12. Return a new Set Record { [[Set]]: obj, [[Size]]: intSize, [[Has]]: has, [[Keys]]: keys }.
-    return { obj, static_cast<size_t>(intSize), has, keys };
+    // intSize can be Infinity, and converting an out of range double to size_t is undefined
+    size_t size = intSize < static_cast<double>(SIZE_MAX) ? static_cast<size_t>(intSize) : SIZE_MAX;
+    return { obj, size, has, keys };
 }
 
 // https://tc39.es/ecma262/#sec-setdataindex

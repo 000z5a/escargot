@@ -7399,3 +7399,20 @@ TEST(Evaluator, StringWrapperToNumberUsesPrimitiveConversion)
     auto context = ContextRef::create(g_instance.get());
     EXPECT_EQ(evalScript(context.get(), StringRef::createFromASCII(source), StringRef::createFromASCII("issue-1856.js"), false), "true");
 }
+
+TEST(Evaluator, SetMethodsAcceptInfiniteSize)
+{
+    const char source[] = R"JS(
+        (() => {
+            const all = { size: Infinity, has() { return true; }, keys() { throw new Error("keys() must not be called"); } };
+            const set = new Set([1, 2]);
+            return set.isSubsetOf(all)
+                && !set.isSupersetOf(all)
+                && !set.isDisjointFrom(all)
+                && [...set.intersection(all)].join() === "1,2"
+                && set.difference(all).size === 0;
+        })()
+    )JS";
+    auto context = ContextRef::create(g_instance.get());
+    EXPECT_EQ(evalScript(context.get(), StringRef::createFromASCII(source), StringRef::createFromASCII("test.js"), false), "true");
+}

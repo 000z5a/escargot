@@ -823,10 +823,6 @@
     <test id="staging/sm/RegExp/toString"><reason>TODO</reason></test>
     <test id="staging/sm/RegExp/unicode-braced"><reason>TODO</reason></test>
     <test id="staging/sm/RegExp/unicode-class-braced"><reason>TODO</reason></test>
-    <test id="staging/sm/Set/difference"><reason>TODO</reason></test>
-    <test id="staging/sm/Set/intersection"><reason>TODO</reason></test>
-    <test id="staging/sm/Set/is-disjoint-from"><reason>TODO</reason></test>
-    <test id="staging/sm/Set/is-superset-of"><reason>TODO</reason></test>
     <test id="staging/sm/String/matchAll"><reason>TODO</reason></test>
     <test id="staging/sm/String/unicode-braced"><reason>TODO</reason></test>
     <test id="staging/sm/Symbol/as-base-value"><reason>TODO</reason></test>
